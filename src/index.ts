@@ -58,7 +58,7 @@ export default function (pi: ExtensionAPI) {
   // --- Register commands ---
 
   pi.registerCommand("todos", {
-    description: "Toggle todo list widget or clear todos (/todos clear)",
+    description: "Toggle todo list widget, show stats, or clear (/todos clear)",
     handler: async (args, ctx) => {
       currentCtx = ctx;
 
@@ -69,13 +69,20 @@ export default function (pi: ExtensionAPI) {
         return;
       }
 
-      // Toggle: if todos exist, update widget; if empty, notify
       const todos = state.read();
       if (todos.length === 0) {
         ctx.ui.notify("No todos. The LLM will create them when working on complex tasks.", "info");
-      } else {
+        return;
+      }
+
+      const nowVisible = state.toggleWidget();
+      if (nowVisible) {
         updateWidget(state, ctx);
-        ctx.ui.notify(`${state.getStats().completed}/${state.getStats().total} todos completed.`, "info");
+        const stats = state.getStats();
+        ctx.ui.notify(`Todos visible — ${stats.completed}/${stats.total} completed.`, "info");
+      } else {
+        clearWidget(ctx);
+        ctx.ui.notify("Todo widget hidden. /todos to show again.", "info");
       }
     },
   });

@@ -10,6 +10,18 @@ import type { TodoItem, TodoDetails, ValidationResult, TodoStats } from "./types
 
 export class TodoStateManager {
   private todos: TodoItem[] = [];
+  private _widgetVisible = true;
+
+  /** Whether the widget should be displayed */
+  get widgetVisible(): boolean {
+    return this._widgetVisible;
+  }
+
+  /** Toggle widget visibility. Returns the new state. */
+  toggleWidget(): boolean {
+    this._widgetVisible = !this._widgetVisible;
+    return this._widgetVisible;
+  }
 
   /** Return the current todo list */
   read(): TodoItem[] {
