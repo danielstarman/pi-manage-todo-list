@@ -24,7 +24,7 @@ export const STATUS_ICONS: Record<string, string> = {
 export function updateWidget(state: TodoStateManager, ctx: ExtensionContext): void {
   const todos = state.read();
 
-  if (todos.length === 0) {
+  if (todos.length === 0 || !state.widgetVisible) {
     ctx.ui.setWidget(WIDGET_ID, undefined);
     return;
   }
